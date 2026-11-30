@@ -39,7 +39,7 @@ export function WhereWeBuild() {
           </h2>
           <p className="where__intro">
             Distances are measured from the Outer Ring Road. Lodha Azur is at Akshayanagar, off Bannerghatta Road to the south,
-            Lodha Haven is on Hosa Road, off Sarjapur Road, and Lodha Elanza is further out on Sarjapur Road. Lodha Whitefield, at Hope Farm Junction, is coming soon.
+            Lodha Haven is on Hosa Road, off HSR Layout, and Lodha Elanza is further out on Sarjapur Road. Lodha Whitefield, at Hope Farm Junction, is coming soon.
           </p>
         </div>
 

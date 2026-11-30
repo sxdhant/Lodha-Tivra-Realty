@@ -258,7 +258,7 @@ export const residences: Residence[] = [
   {
     id: 'lodha-haven',
     name: 'Lodha Haven',
-    area: 'Hosa Road, Off Sarjapur Road',
+    area: 'Hosa Road, Off HSR Layout',
     line: HAVEN_INTRO,
     status: 'available',
     statusLabel: 'Available',
@@ -345,7 +345,7 @@ export const residences: Residence[] = [
         { kind: 'Work', name: 'Electronic City Phase 1', km: 5 },
       ],
     },
-    // Hosa Road, off Sarjapur Road: 5 km from the Outer Ring Road, to the south-south-east.
+    // Hosa Road, off HSR Layout: 5 km from the Outer Ring Road, to the south-south-east.
     map: { km: 5, bearing: 159, label: 'left' },
   },
   // Pre-launch: from the developer's WhatsApp message (November 2026), reworded here. No RERA number or surveyed

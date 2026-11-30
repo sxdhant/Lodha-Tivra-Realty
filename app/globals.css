@@ -1150,15 +1150,14 @@ figure {
   .monument {
     display: block;
     grid-column: 7 / -1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     align-self: end;
   }
 
+  /* Under the intro, in the left column: the drawing has the right-hand one to itself. */
   .filter {
-    grid-column: 7 / -1;
-    grid-row: 2;
-    justify-self: end;
-    align-self: end;
+    grid-column: 1 / span 6;
+    grid-row: 3;
     margin-top: 0;
   }
 }

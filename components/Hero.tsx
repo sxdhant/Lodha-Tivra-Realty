@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { preload } from 'react-dom';
 import { PauseIcon, PlayIcon, ReplayIcon } from '@/components/icons';
-import { site } from '@/lib/site';
 
 // A silent 1280×720 H.264 encode of Lodha-intro-hero.mp4; the poster is its first frame.
 const HERO_VIDEO = '/hero/lodha-intro-hero.mp4';
@@ -180,7 +179,7 @@ export function Hero() {
         </h1>
         <div className="hero__foot">
           <p className="hero__lede">
-            As a {site.name}, we advise buyers on Lodha’s luxury residences across the city, from the first shortlist
+            We advise buyers on Lodha’s luxury residences across the city, from the first shortlist
             to the day you collect the keys.
           </p>
           <a className="button button--light button--glass button--small hero__cta" href="#projects">

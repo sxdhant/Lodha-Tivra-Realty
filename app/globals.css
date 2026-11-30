@@ -2353,45 +2353,12 @@ figure {
   mix-blend-mode: multiply;
 }
 
-/* On a phone the footer packs its items side by side: the two logos in one row, the address with its
-   directions button, the contact boxes and the social links in rows. */
+/* On a phone the contact boxes sit side by side. */
 @media (max-width: 47.99rem) {
-  .footer__brand {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1.25rem 2.25rem;
-  }
-
-  .footer__partner img {
-    width: 7rem;
-  }
-
-  .footer__col:nth-child(2) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1rem;
-    align-items: center;
-  }
-
-  .footer__col:nth-child(2) .footer__heading {
-    grid-column: 1 / -1;
-  }
-
-  .footer__col:nth-child(2) .footer__directions {
-    margin-top: 0;
-    padding: 0.4375rem 0.75rem;
-  }
-
-  .footer__col .footer__chips,
-  .footer__col ul:not(.footer__chips) {
+  .footer__col .footer__chips {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 0.625rem;
-  }
-
-  /* more room between the social links than between the contact boxes */
-  .footer__col ul:not(.footer__chips) {
-    gap: 0.75rem 1.75rem;
   }
 
   .footer__col a.footer__chip {
@@ -2564,13 +2531,7 @@ figure {
   }
 
   .footer__col {
-    grid-column: span 2;
-  }
-
-  /* the office address runs to three lines, so it gets the widest column */
-  .footer__col:nth-child(2),
-  .footer__col:nth-child(3) {
-    grid-column: span 3;
+    grid-column: 10 / -1;
   }
 
   .footer__legal {

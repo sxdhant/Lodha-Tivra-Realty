@@ -1,16 +1,16 @@
+import { getPool } from '@/lib/db';
 import { enquirableResidences } from '@/lib/residences';
 import { site } from '@/lib/site';
 
-// Passes each enquiry from the landing page on to the team in two ways, and either one is enough:
-//   - an email, through Resend (https://resend.com)
-//   - a new row in a Google Sheet, through a Google Apps Script web app (see docs/enquiry-sheet.md)
+// Handles each enquiry from the landing page, and either of these is enough:
+//   - a row in the Neon Postgres table 'enquiries' (db/migrations), the record of all enquiries
+//   - an email alert to the team, through Resend (https://resend.com)
 // Set these in the host's environment variables:
+//   DATABASE_URL              the Neon pooled connection string
 //   RESEND_API_KEY            the API key from Resend (email is skipped without it)
 //   ENQUIRY_TO_EMAIL          who receives the emails (comma separated for several); defaults to the site email
-//   ENQUIRY_FROM_EMAIL        the sender, e.g. "Tivra Realty <enquiries@tivrarealty.com>" once the domain is verified
-//                             in Resend; until then Resend only allows its test sender, which is the default here
-//   ENQUIRY_WEBHOOK_URL       the Apps Script web app address (the sheet is skipped without it)
-//   ENQUIRY_WEBHOOK_SECRET    a password the script checks, so only this site can add rows
+//   ENQUIRY_FROM_EMAIL        the sender, on a domain verified in Resend; until one is, Resend only allows its
+//                             test sender, which is the default here
 
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
@@ -65,19 +65,16 @@ async function sendEmail(apiKey: string, enquiry: Enquiry): Promise<boolean> {
   }
 }
 
-async function saveToSheet(url: string, enquiry: Enquiry): Promise<boolean> {
+async function saveToDatabase(enquiry: Enquiry): Promise<boolean> {
   try {
-    // Apps Script answers a POST with a redirect to the result, which fetch follows.
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ ...enquiry, secret: process.env.ENQUIRY_WEBHOOK_SECRET ?? '' }),
-    });
-    const reply = (await response.text()).trim();
-    if (!response.ok || reply !== 'ok') console.error('Enquiry sheet failed:', response.status, reply.slice(0, 200));
-    return response.ok && reply === 'ok';
+    await getPool()!.query(
+      `INSERT INTO enquiries (name, phone, email, project, request, note, source)
+       VALUES ($1, $2, NULLIF($3, ''), $4, $5, NULLIF($6, ''), $7)`,
+      [enquiry.name, enquiry.phone, enquiry.email, enquiry.project, enquiry.request, enquiry.note, enquiry.source],
+    );
+    return true;
   } catch (error) {
-    console.error('Enquiry sheet failed:', error);
+    console.error('Enquiry database insert failed:', error);
     return false;
   }
 }
@@ -114,16 +111,16 @@ export async function POST(request: Request) {
   }
 
   const resendKey = process.env.RESEND_API_KEY;
-  const sheetUrl = process.env.ENQUIRY_WEBHOOK_URL;
-  if (!resendKey && !sheetUrl) {
-    console.error('Enquiry not sent: set RESEND_API_KEY and/or ENQUIRY_WEBHOOK_URL.');
+  const database = getPool() !== null;
+  if (!resendKey && !database) {
+    console.error('Enquiry not sent: set DATABASE_URL and/or RESEND_API_KEY.');
     return Response.json({ error: 'Not configured.' }, { status: 503 });
   }
 
-  // Both run at once. The visitor gets a thank-you if at least one of them went through.
+  // All run at once. The visitor gets a thank-you if at least one of them went through.
   const results = await Promise.all([
+    database ? saveToDatabase(enquiry) : null,
     resendKey ? sendEmail(resendKey, enquiry) : null,
-    sheetUrl ? saveToSheet(sheetUrl, enquiry) : null,
   ]);
   if (!results.includes(true)) return Response.json({ error: 'Could not send.' }, { status: 502 });
   return Response.json({ ok: true });

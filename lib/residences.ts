@@ -282,7 +282,7 @@ export const residences: Residence[] = [
     status: 'launching',
     statusLabel: 'Coming soon',
     type: '3.5 & 4 Bed',
-    size: sqft('1,650–2,150'),
+    size: sqft('2,700–3,900'),
     price: '₹4.59 Cr onwards*',
     // Renders from the partner's kit (public/gallery/lodha-whitefield).
     caption: 'Artist’s impression.',
@@ -292,7 +292,7 @@ export const residences: Residence[] = [
     enquire: true,
     specs: [
       { label: 'Type', value: '3.5 & 4 Bed, with staff quarters' },
-      { label: 'Unit size', value: sqft('1,650–2,150') },
+      { label: 'Unit size', value: sqft('2,700–3,900') },
       { label: 'Total area', value: '8.3 acres' },
       { label: 'Phases', value: '3' },
       { label: 'Status', value: 'Pre-launch' },

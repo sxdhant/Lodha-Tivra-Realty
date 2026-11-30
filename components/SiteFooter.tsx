@@ -1,4 +1,3 @@
-import { CookieSettingsButton } from '@/components/CookieSettingsButton';
 import { BloomField } from '@/components/BloomField';
 import { BrandLogo } from '@/components/BrandLogo';
 import { PhoneIcon, WhatsAppIcon } from '@/components/icons';
@@ -45,18 +44,6 @@ export function SiteFooter() {
         <p>
           Images are artist’s impressions. Plans, areas and prices are indicative; the documents registered with
           Karnataka RERA for each project are final. Karnataka RERA agent registration {site.reraAgent}.
-        </p>
-        <p>
-          © {new Date().getFullYear()} {site.name} ·{' '}
-          <a className="footer__legal-link" href={site.parentSite.href}>
-            {site.parentSite.label}
-          </a>{' '}
-          ·{' '}
-          <a className="footer__legal-link" href="/privacy">
-            Privacy
-          </a>{' '}
-          ·{' '}
-          <CookieSettingsButton />
         </p>
       </div>
     </footer>

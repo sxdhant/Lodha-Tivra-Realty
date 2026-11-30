@@ -1,4 +1,4 @@
-import { BrandLogo } from '@/components/BrandLogo';
+import Image from 'next/image';
 
 // The opening screen: the page colour with the logo, shown on every load or refresh and then faded away by
 // CSS alone (see .splash in globals.css).
@@ -9,7 +9,8 @@ export function Splash() {
       <span className="splash__curtain splash__curtain--right" />
       <div className="splash__inner">
         <span className="splash__mark">
-          <BrandLogo variant="original" className="splash__logo" loading="eager" />
+          {/* The splash has its own logo; the header and footer keep theirs (site.logo). */}
+          <Image className="splash__logo" src="/brand/lodha-wordmark.png" alt="Lodha" width={1248} height={210} loading="eager" unoptimized />
         </span>
       </div>
     </div>

@@ -3478,14 +3478,14 @@ video {
   background: linear-gradient(105deg, transparent 35%, rgb(255 236 170 / 0.95) 50%, transparent 65%) no-repeat;
   background-size: 250% 100%;
   background-position: 130% 0;
-  -webkit-mask: url("/brand/lodha-preferred-partner.png") center / contain no-repeat;
-  mask: url("/brand/lodha-preferred-partner.png") center / contain no-repeat;
+  -webkit-mask: url("/brand/lodha-wordmark.png") center / contain no-repeat;
+  mask: url("/brand/lodha-wordmark.png") center / contain no-repeat;
   animation: splash-shine 1100ms ease-in-out 1000ms both;
 }
 
 .splash__logo {
   display: block;
-  width: clamp(11rem, 38vw, 16rem);
+  width: clamp(13rem, 52vw, 20rem);
   height: auto;
   animation: splash-logo 1100ms var(--ease-out) 200ms both;
 }

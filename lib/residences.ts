@@ -348,8 +348,8 @@ export const residences: Residence[] = [
     // Hosa Road, off Sarjapur Road: 5 km from the Outer Ring Road, to the south-south-east.
     map: { km: 5, bearing: 159, label: 'left' },
   },
-  // Pre-launch: from the developer's WhatsApp message (November 2026), reworded here. No RERA number, surveyed
-  // pin or Outer Ring Road distance yet: add them when the partner gives them.
+  // Pre-launch: from the developer's WhatsApp message (November 2026), reworded here. No RERA number or surveyed
+  // pin yet: add them when the partner gives them.
   {
     id: 'lodha-whitefield',
     name: 'Lodha Whitefield',
@@ -419,6 +419,8 @@ export const residences: Residence[] = [
         { kind: 'Airport', name: 'Kempegowda International Airport', time: 'About 50–60 min' },
       ],
     },
+    // Hope Farm Junction, Whitefield: about 7.5 km from the Outer Ring Road, to the east-south-east.
+    map: { km: 7.5, bearing: 111, label: 'left' },
   },
 ];
 

@@ -10,7 +10,7 @@ export function Splash() {
       <div className="splash__inner">
         <span className="splash__mark">
           {/* The splash has its own logo; the header and footer keep theirs (site.logo). */}
-          <Image className="splash__logo" src="/brand/lodha-wordmark.png" alt="Lodha" width={1248} height={210} loading="eager" unoptimized />
+          <Image className="splash__logo" src="/brand/lodha-wordmark.png" alt="Lodha, building a better life" width={1859} height={444} loading="eager" unoptimized />
         </span>
       </div>
     </div>

@@ -3445,7 +3445,7 @@ video {
 
 .splash__logo {
   display: block;
-  width: clamp(13rem, 52vw, 20rem);
+  width: clamp(15rem, 70vw, 24rem);
   height: auto;
   animation: splash-logo 1100ms var(--ease-out) 200ms both;
 }

@@ -60,6 +60,9 @@ export function ResidenceSheet() {
   );
 }
 
+const mapQuery = ({ location }: Residence) =>
+  location.query ? encodeURIComponent(location.query) : `${location.lat},${location.lng}`;
+
 function ResidenceDetail({
   residence: r,
   onRequestViewing,
@@ -201,16 +204,18 @@ function ResidenceDetail({
           </section>
         )}
 
+        {(r.gallery || r.secondPhoto) && (
         <section className="sheet__gallery" aria-labelledby="sheet-gallery-title">
           <h3 className="sheet__gallery-title" id="sheet-gallery-title">
             Gallery
           </h3>
           <GalleryViewer
             name={r.name}
-            photos={r.gallery ?? [{ ...r.secondPhoto, width: 1400, height: 788 }]}
+            photos={r.gallery ?? [{ ...r.secondPhoto!, width: 1400, height: 788 }]}
             strip={Boolean(r.gallery)}
           />
         </section>
+        )}
 
         <section className="sheet__gallery" aria-labelledby="sheet-location-title">
           <h3 className="sheet__gallery-title" id="sheet-location-title">
@@ -219,14 +224,14 @@ function ResidenceDetail({
           <iframe
             className="sheet__map"
             title={`Map showing ${r.name}`}
-            src={`https://maps.google.com/maps?q=${r.location.lat},${r.location.lng}&z=14&output=embed`}
+            src={`https://maps.google.com/maps?q=${mapQuery(r)}&z=14&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
           />
           <a
             className="sheet__map-link"
-            href={`https://www.google.com/maps/search/?api=1&query=${r.location.lat},${r.location.lng}`}
+            href={`https://www.google.com/maps/search/?api=1&query=${mapQuery(r)}`}
             target="_blank"
             rel="noopener"
           >
@@ -242,7 +247,11 @@ function ResidenceDetail({
               </li>
             ))}
           </ul>
-          <p className="specs__note">Distances are approximate, by road.</p>
+          <p className="specs__note">
+            {r.location.nearby.every((place) => place.time)
+              ? 'Indicative travel times; they vary with traffic.'
+              : 'Distances are approximate, by road.'}
+          </p>
         </section>
       </div>
     </>

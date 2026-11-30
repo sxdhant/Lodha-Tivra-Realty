@@ -1,6 +1,6 @@
 // Every residence on the page: the project cards, the detail sheet, the map and
 // the viewing form all read from this list.
-// Lodha Elanza, Lodha Azur and Lodha Haven are real projects, with figures from the partner and
+// Lodha Elanza, Lodha Azur, Lodha Haven and the upcoming Lodha Whitefield are real projects, with figures from the partner and
 // the sources noted beside each. Check them against Lodha's sales material and RERA filings.
 
 export type ResidenceStatus = 'available' | 'launching' | 'completed';
@@ -46,15 +46,15 @@ export type Residence = {
   photo: Photo;
   /** Shown on the project card instead of photo from 48rem, where the card's photo box is close to square. */
   desktopPhoto?: Photo;
-  secondPhoto: Photo;
+  secondPhoto?: Photo;
   /** Shown in the sheet between the specifications and the gallery. */
   paymentPlan?: { title: string; intro: string; schedule: { year: string; share: string }[] };
   /** Shown in the sheet's gallery in place of secondPhoto, when there is more than one. */
   gallery?: (Photo & { width: number; height: number })[];
   /** Shown in the sheet's Location section: where the map is centred, and what is close by. */
-  location: { lat: number; lng: number; nearby: { kind: string; name: string; km?: number; time?: string }[] };
+  location: { lat: number; lng: number; /** A place name to show on the map until there is a surveyed pin. */ query?: string; nearby: { kind: string; name: string; km?: number; time?: string }[] };
   /** Distance in km from the Outer Ring Road, as the partner gave it, and the compass bearing from the reference point (13.0278 N, 77.6325 E). */
-  map: { km: number; bearing: number; label: 'left' | 'right' };
+  map?: { km: number; bearing: number; label: 'left' | 'right' };
 };
 
 const sqft = (value: string) => `${value} sq ft`;
@@ -85,6 +85,9 @@ const PAYMENT_PLAN: NonNullable<Residence['paymentPlan']> = {
 // WhatsApp message (October 2026), reworded here. Sizes are net carpet area.
 const HAVEN_INTRO =
   'Lodha Haven is a forest-themed community in HSR Extension, in the core of Bengaluru. Over nine acres of dense, forest-inspired landscape, with 80% of the land left open, surround six towers of G+22 floors that hold fewer than 500 homes, and a 20,000 sq ft clubhouse completes the picture. The latest phase adds 3 BHK homes in Towers D and E, while Phase 1 runs from 3 BHK up to 4.5 BHK with a staff room. Handover is from December 2028.';
+
+const WHITEFIELD_INTRO =
+  'Lodha Whitefield is an upcoming address at Hope Farm Junction: 8.3 acres planned in three phases, with layered, forest-inspired landscapes, privacy and hospitality-style living. Spacious 3.5 and 4 bed residences with staff quarters are planned for a like-minded community of families, senior professionals and entrepreneurs working across Whitefield, EPIP, the Outer Ring Road and Marathahalli.';
 
 export const residences: Residence[] = [
   {
@@ -342,6 +345,79 @@ export const residences: Residence[] = [
     },
     // Hosa Road, off Sarjapur Road: 5 km from the Outer Ring Road, to the south-south-east.
     map: { km: 5, bearing: 159, label: 'left' },
+  },
+  // Pre-launch: from the developer's WhatsApp message (November 2026), reworded here. No RERA number, surveyed
+  // pin or Outer Ring Road distance yet: add them when the partner gives them.
+  {
+    id: 'lodha-whitefield',
+    name: 'Lodha Whitefield',
+    area: 'Hope Farm Junction, Whitefield',
+    line: WHITEFIELD_INTRO,
+    status: 'launching',
+    statusLabel: 'Coming soon',
+    type: '3.5 & 4 Bed',
+    size: sqft('1,650–2,150'),
+    price: '₹4.59 Cr onwards*',
+    // Renders from the partner's kit (public/gallery/lodha-whitefield).
+    caption: 'Artist’s impression.',
+    tag: 'Pre-launch · Coming soon',
+    tags: ['8.3 acres'],
+    description: WHITEFIELD_INTRO,
+    note: {
+      text: 'This is an advance preview of an upcoming project, not an offer for sale. Karnataka RERA registration details will be published here once available.',
+    },
+    enquire: true,
+    specs: [
+      { label: 'Type', value: '3.5 & 4 Bed, with staff quarters' },
+      { label: 'Unit size', value: sqft('1,650–2,150') },
+      { label: 'Total area', value: '8.3 acres' },
+      { label: 'Phases', value: '3' },
+      { label: 'Status', value: 'Pre-launch' },
+      { label: 'Price', value: '₹4.59 Cr onwards*' },
+    ],
+    configurations: [
+      { type: '3.5 Bed', size: sqft('1,650–1,750'), price: '₹4.59 Cr onwards (CV)' },
+      { type: '4 Bed', size: sqft('2,050–2,150'), price: '₹5.76 Cr onwards (CV)' },
+    ],
+    configurationsNote: 'A few simplex and duplex residences are also planned; details on request.',
+    highlights: [
+      {
+        title: 'Landscape',
+        text: 'By Tectonix of Bangkok, whose design expertise is associated with hospitality destinations including Four Seasons Bangkok and Hyatt Regency Kuala Lumpur.',
+      },
+      {
+        title: 'Clubhouse',
+        text: 'Designed by YODEZEEN, an international studio with more than 1,000 projects across 29 countries.',
+      },
+      {
+        title: 'Around the address',
+        text: 'Seven hospitals within 5 km, six malls and five hotels within 10 km, international schools nearby and about 40 million sq ft of technology park and campus space.',
+      },
+    ],
+    photo: {
+      src: '/gallery/lodha-whitefield/tree-canal.jpg',
+      alt: 'An avenue of trees along a still water channel, crossed by a slender arched bridge',
+    },
+    // Renders from the partner's kit, enlarged 2x and sharpened (public/gallery/lodha-whitefield).
+    gallery: [
+      { src: '/gallery/lodha-whitefield/reflecting-pool.jpg', width: 2226, height: 1268, alt: 'A woman in a long cream dress walking beside a mirror-still pool that reflects the trees and sky' },
+      { src: '/gallery/lodha-whitefield/terraced-garden.jpg', width: 2438, height: 1460, alt: 'Terraced gardens at sunset, with a woman walking a dog past a timber-slat pavilion' },
+      { src: '/gallery/lodha-whitefield/tree-canal.jpg', width: 2186, height: 1568, alt: 'An avenue of trees along a still water channel, crossed by a slender arched bridge' },
+      { src: '/gallery/lodha-whitefield/cafe-lounge.jpg', width: 2480, height: 1416, alt: 'A double-height clubhouse cafe with tall windows onto the trees and brass ring lights' },
+      { src: '/gallery/lodha-whitefield/living-room.jpg', width: 2312, height: 1652, alt: 'A living and dining room opening through a wide window to a balcony above the treetops' },
+    ],
+    location: {
+      lat: 12.984,
+      lng: 77.752,
+      query: 'Hope Farm Junction, Whitefield, Bengaluru',
+      nearby: [
+        { kind: 'Metro', name: 'Hopefarm Channasandra metro', time: 'About 1 min' },
+        { kind: 'Work', name: 'ITPL', time: 'About 10 min' },
+        { kind: 'Work', name: 'EPIP Zone', time: 'About 20–25 min' },
+        { kind: 'Work', name: 'Outer Ring Road tech parks', time: 'About 25–35 min' },
+        { kind: 'Airport', name: 'Kempegowda International Airport', time: 'About 50–60 min' },
+      ],
+    },
   },
 ];
 

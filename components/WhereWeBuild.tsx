@@ -21,8 +21,9 @@ const place = (km: number, bearing: number) => {
   };
 };
 
-const pins = residences.map((r) => ({ residence: r, ...place(r.map.km, r.map.bearing) }));
-const byDistance = [...residences].sort((a, b) => a.map.km - b.map.km);
+// A project with no distance yet has no pin, and is listed after the rest.
+const pins = residences.flatMap((r) => (r.map ? [{ residence: r, map: r.map, ...place(r.map.km, r.map.bearing) }] : []));
+const byDistance = [...residences].sort((a, b) => (a.map?.km ?? Infinity) - (b.map?.km ?? Infinity));
 
 export function WhereWeBuild() {
   const { openResidence } = useResidenceUI();
@@ -38,7 +39,7 @@ export function WhereWeBuild() {
           </h2>
           <p className="where__intro">
             Distances are measured from the Outer Ring Road. Lodha Azur is at Akshayanagar, off Bannerghatta Road to the south,
-            Lodha Haven is on Hosa Road, off Sarjapur Road, and Lodha Elanza is further out on Sarjapur Road.
+            Lodha Haven is on Hosa Road, off Sarjapur Road, and Lodha Elanza is further out on Sarjapur Road. Lodha Whitefield, at Hope Farm Junction, is coming soon.
           </p>
         </div>
 
@@ -73,8 +74,8 @@ export function WhereWeBuild() {
                 Outer Ring Road
               </text>
             </g>
-            {pins.map(({ residence: r, x, y }) => {
-              const left = r.map.label === 'left';
+            {pins.map(({ residence: r, map, x, y }) => {
+              const left = map.label === 'left';
               return (
                 <g
                   key={r.id}
@@ -95,7 +96,7 @@ export function WhereWeBuild() {
                     dy="1.3em"
                     textAnchor={left ? 'end' : undefined}
                   >
-                    {r.map.km}&nbsp;km
+                    {map.km}&nbsp;km
                   </text>
                 </g>
               );
@@ -119,7 +120,7 @@ export function WhereWeBuild() {
                 >
                   <span className="where__name">{r.name}</span>
                   <span className="where__area">{r.area}</span>
-                  <span className="where__distance">{r.map.km}&nbsp;km</span>
+                  <span className="where__distance">{r.map ? `${r.map.km}\u00a0km` : r.statusLabel}</span>
                 </button>
               </li>
             ))}

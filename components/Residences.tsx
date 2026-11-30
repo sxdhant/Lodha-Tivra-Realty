@@ -47,7 +47,7 @@ export function Residences() {
           </h2>
           <Monument />
           <p className="residences__intro">
-            Lodha residences across Bengaluru, from Sarjapur Road in the south-east to the lakefront towers of Akshayanagar in the south.
+            Lodha residences across Bengaluru, from Sarjapur Road in the south-east to the lakefront towers of Akshayanagar in the south, with an upcoming address in Whitefield.
           </p>
           {FILTERS.length > 2 && (
             <>

@@ -39,7 +39,7 @@ export function WhereWeBuild() {
           </h2>
           <p className="where__intro">
             Distances are measured from the Outer Ring Road. Lodha Azur is at Akshayanagar, off Bannerghatta Road to the south,
-            Lodha Haven is on Hosa Road, off HSR Layout, and Lodha Elanza is further out on Sarjapur Road. Lodha Whitefield, at Hope Farm Junction, is coming soon.
+            Lodha Haven is on Hosa Road, off HSR Layout, and Lodha Elanza is further out on Sarjapur Road. Lodha Whitefield, at Hope Farm Junction, is coming soon, and Lodha Beaumont Estate is at Sadahalli, near the airport to the north.
           </p>
         </div>
 
@@ -120,7 +120,7 @@ export function WhereWeBuild() {
                 >
                   <span className="where__name">{r.name}</span>
                   <span className="where__area">{r.area}</span>
-                  <span className="where__distance">{r.map ? `${r.map.km}\u00a0km` : r.statusLabel}</span>
+                  <span className="where__distance">{r.map ? `${r.map.km}\u00a0km` : (r.orrTime ?? r.statusLabel)}</span>
                 </button>
               </li>
             ))}

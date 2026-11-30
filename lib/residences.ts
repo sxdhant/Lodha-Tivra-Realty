@@ -57,6 +57,8 @@ export type Residence = {
   location: { lat: number; lng: number; /** A place name to show on the map until there is a surveyed pin. */ query?: string; nearby: { kind: string; name: string; km?: number; time?: string }[] };
   /** Distance in km from the Outer Ring Road, as the partner gave it, and the compass bearing from the reference point (13.0278 N, 77.6325 E). */
   map?: { km: number; bearing: number; label: 'left' | 'right' };
+  /** Travel time from the Outer Ring Road, listed where no distance in km has been given. */
+  orrTime?: string;
 };
 
 const sqft = (value: string) => `${value} sq ft`;
@@ -90,6 +92,9 @@ const HAVEN_INTRO =
 
 const WHITEFIELD_INTRO =
   'Lodha Whitefield is an upcoming address at Hope Farm Junction: 8.3 acres planned in three phases, with layered, forest-inspired landscapes, privacy and hospitality-style living. Spacious 3.5 and 4 bed residences with staff quarters are planned for a like-minded community of families, senior professionals and entrepreneurs working across Whitefield, EPIP, the Outer Ring Road and Marathahalli.';
+
+const BEAUMONT_INTRO =
+  'Lodha Beaumont Estate is a 70-acre lakeside estate at Sadahalli in North Bengaluru, with 80 to 85% of the land kept as open, green space. Homes are planned with larger decks and generous rooms, from 3 BHK residences to penthouses, with a 2-acre clubhouse and Lodha’s hospitality-led service, close to Kempegowda International Airport.';
 
 export const residences: Residence[] = [
   {
@@ -345,6 +350,76 @@ export const residences: Residence[] = [
     },
     // Hope Farm Junction, Whitefield: about 7.5 km from the Outer Ring Road, to the east-south-east.
     map: { km: 7.5, bearing: 111, label: 'left' },
+  },
+  // From the partner's notes (November 2026), reworded here; the pin is the partner's map link. No RERA number
+  // or Outer Ring Road distance in km yet (the partner gave a travel time): add them when given.
+  {
+    id: 'lodha-beaumont',
+    name: 'Lodha Beaumont Estate',
+    area: 'Sadahalli',
+    line: BEAUMONT_INTRO,
+    status: 'available',
+    statusLabel: 'Available',
+    type: '3, 3.5 & 4.5 BHK, penthouses',
+    size: sqft('2,500–3,600'),
+    price: '₹3.2 Cr onwards*',
+    // Renders from the partner's kit (public/gallery/lodha-beaumont).
+    caption: 'Artist’s impression.',
+    tags: ['Lakeside estate', '70 acres'],
+    description: BEAUMONT_INTRO,
+    enquire: true,
+    specs: [
+      { label: 'Type', value: '3, 3.5 & 4.5 BHK, penthouses' },
+      { label: 'Unit size', value: sqft('2,500–3,600') },
+      { label: 'Total area', value: '70 acres' },
+      { label: 'Open space', value: '80–85%' },
+      { label: 'Clubhouse', value: '2 acres' },
+      { label: 'Price', value: '₹3.2 Cr onwards*' },
+    ],
+    configurations: [
+      { type: '3 BHK', size: sqft('2,500'), price: '₹3.2 Cr onwards*' },
+      { type: '3.5 BHK', size: sqft('2,700'), price: '₹3.5 Cr onwards*' },
+      { type: '4.5 BHK', size: sqft('3,600'), price: '₹4.2 Cr onwards*' },
+      { type: 'Penthouse', size: 'On request', price: '₹8 Cr onwards*' },
+    ],
+    highlights: [
+      { title: 'Open space', text: 'Between 80 and 85% of the 70 acres is left open, for greenery, calm and room to breathe.' },
+      { title: 'Landscape', text: 'Planned by Landscape Tectonix.' },
+      { title: 'Interiors and clubhouse', text: 'Interiors and a 2-acre clubhouse designed by YODEZEEN.' },
+      { title: 'Architecture', text: 'Master planning and architecture by Kapadia Associates.' },
+      { title: 'Decks and layouts', text: 'Larger private decks and carefully planned rooms, laid out for natural light and privacy.' },
+      { title: 'Hospitality', text: 'Daily life is supported by Lodha’s signature hospitality and concierge service.' },
+    ],
+    photo: {
+      src: '/gallery/lodha-beaumont/lake-dining.jpg',
+      alt: 'A colonnaded dining terrace looking across lawns to the lake',
+    },
+    // Enlarged 2x and sharpened, like the other projects' renders.
+    gallery: [
+      { src: '/gallery/lodha-beaumont/entrance-gate.jpg', width: 1998, height: 966, alt: 'The estate entrance, a curved colonnaded gateway with a fountain' },
+      { src: '/gallery/lodha-beaumont/blossom-walk.jpg', width: 1604, height: 1020, alt: 'A woman walking a dog along a winding path under pink blossom trees' },
+      { src: '/gallery/lodha-beaumont/boulevard.jpg', width: 1914, height: 1316, alt: 'A grand boulevard lined with pink flowering trees' },
+      { src: '/gallery/lodha-beaumont/garden-bridge.jpg', width: 1740, height: 1110, alt: 'A stone bridge over a pond in a dense landscaped garden' },
+      { src: '/gallery/lodha-beaumont/clubhouse-pool.jpg', width: 1986, height: 1272, alt: 'The clubhouse poolside with loungers, parasols and an infinity edge' },
+      { src: '/gallery/lodha-beaumont/lake-dining.jpg', width: 1992, height: 1284, alt: 'A colonnaded dining terrace looking across lawns to the lake' },
+      { src: '/gallery/lodha-beaumont/lakeside-path.jpg', width: 1964, height: 1218, alt: 'A lakeside path with a pavilion among orange flowering trees' },
+      { src: '/gallery/lodha-beaumont/serene-lake.jpg', width: 1766, height: 1082, alt: 'A turquoise lake framed by branches of orange blossom' },
+      { src: '/gallery/lodha-beaumont/cabana-pool.jpg', width: 1986, height: 1238, alt: 'A pool with planted islands and curtained cabanas under yellow blossom' },
+      { src: '/gallery/lodha-beaumont/tennis-court.jpg', width: 1976, height: 1218, alt: 'A grass tennis court set among clipped hedges and gardens' },
+      { src: '/gallery/lodha-beaumont/clubhouse-atrium.jpg', width: 1988, height: 1170, alt: 'A double-height clubhouse atrium with a skylight and sweeping staircase' },
+      { src: '/gallery/lodha-beaumont/lounge-library.jpg', width: 1772, height: 1100, alt: 'A clubhouse lounge with armchairs, bookshelves and glazed partitions' },
+      { src: '/gallery/lodha-beaumont/indoor-court.jpg', width: 1794, height: 954, alt: 'A tall indoor sports court with spectator seating' },
+    ],
+    location: {
+      lat: 13.1903413,
+      lng: 77.6292413,
+      nearby: [
+        { kind: 'Airport', name: 'Kempegowda International Airport', time: 'About 10 min' },
+        { kind: 'Road', name: 'Bellary Road (NH-44)', time: 'About 8 min' },
+        { kind: 'Road', name: 'Airport Toll Road', time: 'About 10 min' },
+      ],
+    },
+    orrTime: 'About 31 min',
   },
   {
     id: 'lodha-elanza',

@@ -93,169 +93,6 @@ const WHITEFIELD_INTRO =
 
 export const residences: Residence[] = [
   {
-    id: 'lodha-elanza',
-    name: 'Lodha Elanza',
-    area: 'Sarjapur Road',
-    line: ELANZA_INTRO,
-    status: 'available',
-    statusLabel: 'Available',
-    type: '3 & 3.5 BHK',
-    size: sqft('1,500–2,300'),
-    price: '₹2 Cr onwards*',
-    // Renders from the partner's kit (public/gallery/lodha-elanza).
-    caption: 'Artist’s impression.',
-    tag: 'Early-bird advantage available',
-    tags: ['Low-density living', '19 acres'],
-    description: ELANZA_INTRO,
-    enquire: true,
-    specs: [
-      { label: 'Type', value: '3 & 3.5 BHK' },
-      { label: 'Unit size', value: sqft('1,500–2,300') },
-      { label: 'Total area', value: '19 acres, 80% open space' },
-      { label: 'Towers', value: 'G+34 floors, low density' },
-      { label: 'Total units', value: '698' },
-      { label: 'Possession', value: 'By 2031' },
-      { label: 'Price', value: '₹2 Cr onwards*' },
-      { label: 'Karnataka RERA', value: 'PRM/KA/RERA/1251/308/PR/191225/008353', wide: true },
-    ],
-    configurations: [
-      { type: '3 BHK Smart', size: sqft('1,500'), price: '₹2 Cr' },
-      { type: '3 BHK Luxe', size: sqft('1,900'), price: '₹2.50 Cr' },
-      { type: '3.5 BHK', size: sqft('2,300'), price: '₹3.10 Cr' },
-    ],
-    photo: {
-      src: '/gallery/lodha-elanza/terrace.jpg',
-      alt: 'A terrace dining table beside a brass balustrade, facing the lake at sunset',
-    },
-    desktopPhoto: {
-      src: '/gallery/lodha-elanza/terrace-lounge.jpg',
-      alt: 'A covered terrace lounge with a chandelier, looking out over the lake',
-    },
-    secondPhoto: {
-      src: '/gallery/lodha-elanza/lake-pool-deck.jpg',
-      alt: 'A pool deck and cafe tables beside the lake at sunset, with a residential tower behind',
-    },
-    paymentPlan: PAYMENT_PLAN,
-    // Renders from the partner's kit, enlarged 2x and sharpened (public/gallery/lodha-elanza).
-    gallery: [
-      { src: '/gallery/lodha-elanza/gardens.jpg', width: 1688, height: 1028, alt: 'Landscaped gardens with a daybed under a mature tree at sunset' },
-      { src: '/gallery/lodha-elanza/aerial-lake.jpg', width: 1688, height: 1322, alt: 'An aerial view of the lake and wooded shoreline beside the site' },
-      { src: '/gallery/lodha-elanza/pool-dusk.jpg', width: 1988, height: 1320, alt: 'The resort-style pool deck at dusk, with a clubhouse draped in greenery and shaded daybeds' },
-      { src: '/gallery/lodha-elanza/lake-pool-deck.jpg', width: 1724, height: 996, alt: 'A pool deck and cafe tables beside the lake at sunset, with a residential tower behind' },
-      { src: '/gallery/lodha-elanza/restaurant.jpg', width: 2064, height: 1376, alt: 'A clubhouse restaurant with a curved bar, brass chandelier and glass walls onto the trees' },
-      { src: '/gallery/lodha-elanza/entrance.jpg', width: 2504, height: 1208, alt: 'The residential entrance lobby, glazed and lit, between planted beds' },
-      { src: '/gallery/lodha-elanza/tower-facade.jpg', width: 1844, height: 776, alt: 'The tower facade with curved balconies and a landscaped podium lounge below' },
-      { src: '/gallery/lodha-elanza/terrace-lounge.jpg', width: 1386, height: 1340, alt: 'A covered terrace lounge with a chandelier, looking out over the lake' },
-      { src: '/gallery/lodha-elanza/living-room.jpg', width: 1896, height: 1010, alt: 'A living and dining room opening to a balcony over the lake at sunset' },
-      { src: '/gallery/lodha-elanza/dining-room.jpg', width: 1124, height: 1370, alt: 'A dining room with a marble feature wall and tasselled pendant lights' },
-      { src: '/gallery/lodha-elanza/bedroom.jpg', width: 1982, height: 1338, alt: 'A bedroom with a slatted arched headboard and a balcony facing the lake' },
-      { src: '/gallery/lodha-elanza/terrace.jpg', width: 2468, height: 1232, alt: 'A terrace dining table beside a brass balustrade, facing the lake at sunset' },
-      { src: '/gallery/lodha-elanza/location-map.jpg', width: 2220, height: 1388, alt: 'An illustrated map of the area around Lodha Elanza, showing Outer Ring Road, Sarjapur Road, nearby schools, hospitals and SWIFT City' },
-    ],
-    // Placeholder: a point on Sarjapur Road and indicative distances. Replace with the project's
-    // surveyed pin and drive distances.
-    location: {
-      lat: 12.883,
-      lng: 77.795,
-      nearby: [
-        { kind: 'Metro', name: 'Kadugodi Tree Park metro', km: 16 },
-        { kind: 'Airport', name: 'Kempegowda International Airport', km: 48 },
-        { kind: 'School', name: 'Greenwood High International School', km: 6 },
-        { kind: 'Hospital', name: 'Columbia Asia Hospital, Sarjapur Road', km: 8 },
-        { kind: 'Work', name: 'Wipro campus, Sarjapur Road', km: 10 },
-      ],
-    },
-    // Varthur–Sarjapur Road, Dommasandra: 13 km from the Outer Ring Road, to the south-east.
-    map: { km: 13, bearing: 132, label: 'right' },
-  },
-  {
-    id: 'lodha-azure',
-    name: 'Lodha Azur',
-    area: 'Akshayanagar, Bannerghatta Road',
-    line: AZUR_INTRO,
-    status: 'available',
-    statusLabel: 'Available',
-    type: '3, 3.5 & 4 BHK, penthouses',
-    size: sqft('1,900–4,000+'),
-    price: '₹2.5 Cr onwards*',
-    // Renders and aerial composites from the partner's kit (public/gallery/lodha-azure).
-    caption: 'Artist’s impression.',
-    tags: ['Lakefront living', '89% open space'],
-    description: AZUR_INTRO,
-    enquire: true,
-    // Two Karnataka RERA registrations, from the developer.
-    specs: [
-      { label: 'Type', value: '3, 3.5 & 4 BHK, penthouses' },
-      { label: 'Unit size', value: sqft('1,900–4,000+') },
-      { label: 'Total area', value: '10 acres, 89% open space' },
-      { label: 'Setting', value: 'Beside Hulimavu Lake' },
-      { label: 'Total units', value: '558' },
-      { label: 'Possession', value: '2028–2029 onwards' },
-      { label: 'Price', value: '₹2.5 Cr onwards*' },
-      { label: 'Karnataka RERA (1 of 2)', value: 'PRM/KA/RERA/1251/310/PR/280324/006746', wide: true },
-      { label: 'Karnataka RERA (2 of 2)', value: 'PRM/KA/RERA/1251/310/PR/220324/006728', wide: true },
-    ],
-    configurations: [
-      { type: '3 BHK', size: sqft('1,900–2,150'), price: '₹2.5 Cr onwards*' },
-      { type: '3.5 BHK (3 BHK + study)', size: sqft('2,250–2,450'), price: '₹2.75 Cr onwards*' },
-      { type: '4 BHK', size: sqft('2,850–3,150'), price: '₹4 Cr onwards*' },
-      { type: '4 BHK penthouse / duplex', size: sqft('4,000+'), price: 'On request' },
-    ],
-    configurationsNote: 'Prices depend on the floor, the tower and whether the home faces the lake.',
-    highlights: [
-      {
-        title: 'The residences',
-        text: 'Sundecks six to eight feet deep, double-height entrance lobbies, imported flooring and long views across the lake.',
-      },
-      {
-        title: 'Club Palladio',
-        text: 'A heated indoor pool and an outdoor Olympic-size pool, Café Azur, a gym, a yoga pavilion and sports courts, with a woodland trail along the lake and a park for pets.',
-      },
-      {
-        title: 'Getting around',
-        text: 'About ten minutes from the upcoming Hulimavu station on the Pink Line metro, with quick routes to NICE Road, Electronic City, Kalyani Magnum, Royal Meenakshi Mall, the Fortis and Apollo hospitals and IIM Bangalore.',
-      },
-    ],
-    photo: {
-      src: '/gallery/lodha-azure/terrace.jpg',
-      alt: 'A lake-view terrace with a swing seat, lounge chairs and a filigree balustrade at sunset',
-    },
-    desktopPhoto: {
-      src: '/gallery/lodha-azure/tower.jpg',
-      alt: 'The tower rising beside the lake, with trees along the far bank',
-      // A tall picture in a squarer box: favour the upper part, where the tower and its crown are.
-      position: 'center 35%',
-    },
-    secondPhoto: {
-      src: '/gallery/lodha-azure/clubhouse.jpg',
-      alt: 'The clubhouse, a columned white pavilion beside a swimming pool and palms at dusk',
-    },
-    paymentPlan: { ...PAYMENT_PLAN, intro: 'Tower F offers the convenience of spreading your investment over five years.' },
-    // Renders and aerial composites from the partner's kit, enlarged 2x and sharpened (public/gallery/lodha-azure).
-    gallery: [
-      { src: '/gallery/lodha-azure/aerial-lake.jpg', width: 2560, height: 1562, alt: 'An aerial view of the tower beside a large lake, with the city beyond' },
-      { src: '/gallery/lodha-azure/aerial-tower.jpg', width: 2560, height: 1440, alt: 'An aerial view of the tower and landscaped gardens beside the lake' },
-      { src: '/gallery/lodha-azure/tower.jpg', width: 1656, height: 2090, alt: 'The tower rising beside the lake, with trees along the far bank' },
-      { src: '/gallery/lodha-azure/arrival.jpg', width: 2000, height: 960, alt: 'A drive-in arrival court with a cobbled circle, an arched colonnade and a glazed lobby' },
-      { src: '/gallery/lodha-azure/clubhouse.jpg', width: 2500, height: 1406, alt: 'The clubhouse, a columned white pavilion beside a swimming pool and palms at dusk' },
-      { src: '/gallery/lodha-azure/terrace.jpg', width: 1974, height: 1000, alt: 'A lake-view terrace with a swing seat, lounge chairs and a filigree balustrade at sunset' },
-    ],
-    // Placeholder: an approximate point by Hulimavu Lake, Akshayanagar, and indicative distances.
-    location: {
-      lat: 12.875,
-      lng: 77.61,
-      nearby: [
-        { kind: 'Metro', name: 'Hulimavu metro (Pink Line, upcoming)', time: 'About 10 min' },
-        { kind: 'Airport', name: 'Kempegowda International Airport', km: 55 },
-        { kind: 'School', name: 'Orchids The International School, Bannerghatta Road', km: 7 },
-        { kind: 'Hospital', name: 'Apollo Hospital, Bannerghatta Road', km: 6 },
-        { kind: 'Mall', name: 'Royal Meenakshi Mall, Bannerghatta Road', km: 8 },
-      ],
-    },
-    // Akshayanagar, off Bannerghatta Road: 7 km from the Outer Ring Road, to the south.
-    map: { km: 7, bearing: 188, label: 'left' },
-  },
-  {
     id: 'lodha-haven',
     name: 'Lodha Haven',
     area: 'Hosa Road, Off HSR Layout',
@@ -348,6 +185,93 @@ export const residences: Residence[] = [
     // Hosa Road, off HSR Layout: 5 km from the Outer Ring Road, to the south-south-east.
     map: { km: 5, bearing: 159, label: 'left' },
   },
+  {
+    id: 'lodha-azure',
+    name: 'Lodha Azur',
+    area: 'Akshayanagar, Bannerghatta Road',
+    line: AZUR_INTRO,
+    status: 'available',
+    statusLabel: 'Available',
+    type: '3, 3.5 & 4 BHK, penthouses',
+    size: sqft('1,900–4,000+'),
+    price: '₹2.5 Cr onwards*',
+    // Renders and aerial composites from the partner's kit (public/gallery/lodha-azure).
+    caption: 'Artist’s impression.',
+    tags: ['Lakefront living', '89% open space'],
+    description: AZUR_INTRO,
+    enquire: true,
+    // Two Karnataka RERA registrations, from the developer.
+    specs: [
+      { label: 'Type', value: '3, 3.5 & 4 BHK, penthouses' },
+      { label: 'Unit size', value: sqft('1,900–4,000+') },
+      { label: 'Total area', value: '10 acres, 89% open space' },
+      { label: 'Setting', value: 'Beside Hulimavu Lake' },
+      { label: 'Total units', value: '558' },
+      { label: 'Possession', value: '2028–2029 onwards' },
+      { label: 'Price', value: '₹2.5 Cr onwards*' },
+      { label: 'Karnataka RERA (1 of 2)', value: 'PRM/KA/RERA/1251/310/PR/280324/006746', wide: true },
+      { label: 'Karnataka RERA (2 of 2)', value: 'PRM/KA/RERA/1251/310/PR/220324/006728', wide: true },
+    ],
+    configurations: [
+      { type: '3 BHK', size: sqft('1,900–2,150'), price: '₹2.5 Cr onwards*' },
+      { type: '3.5 BHK (3 BHK + study)', size: sqft('2,250–2,450'), price: '₹2.75 Cr onwards*' },
+      { type: '4 BHK', size: sqft('2,850–3,150'), price: '₹4 Cr onwards*' },
+      { type: '4 BHK penthouse / duplex', size: sqft('4,000+'), price: 'On request' },
+    ],
+    configurationsNote: 'Prices depend on the floor, the tower and whether the home faces the lake.',
+    highlights: [
+      {
+        title: 'The residences',
+        text: 'Sundecks six to eight feet deep, double-height entrance lobbies, imported flooring and long views across the lake.',
+      },
+      {
+        title: 'Club Palladio',
+        text: 'A heated indoor pool and an outdoor Olympic-size pool, Café Azur, a gym, a yoga pavilion and sports courts, with a woodland trail along the lake and a park for pets.',
+      },
+      {
+        title: 'Getting around',
+        text: 'About ten minutes from the upcoming Hulimavu station on the Pink Line metro, with quick routes to NICE Road, Electronic City, Kalyani Magnum, Royal Meenakshi Mall, the Fortis and Apollo hospitals and IIM Bangalore.',
+      },
+    ],
+    photo: {
+      src: '/gallery/lodha-azure/terrace.jpg',
+      alt: 'A lake-view terrace with a swing seat, lounge chairs and a filigree balustrade at sunset',
+    },
+    desktopPhoto: {
+      src: '/gallery/lodha-azure/tower.jpg',
+      alt: 'The tower rising beside the lake, with trees along the far bank',
+      // A tall picture in a squarer box: favour the upper part, where the tower and its crown are.
+      position: 'center 35%',
+    },
+    secondPhoto: {
+      src: '/gallery/lodha-azure/clubhouse.jpg',
+      alt: 'The clubhouse, a columned white pavilion beside a swimming pool and palms at dusk',
+    },
+    paymentPlan: { ...PAYMENT_PLAN, intro: 'Tower F offers the convenience of spreading your investment over five years.' },
+    // Renders and aerial composites from the partner's kit, enlarged 2x and sharpened (public/gallery/lodha-azure).
+    gallery: [
+      { src: '/gallery/lodha-azure/aerial-lake.jpg', width: 2560, height: 1562, alt: 'An aerial view of the tower beside a large lake, with the city beyond' },
+      { src: '/gallery/lodha-azure/aerial-tower.jpg', width: 2560, height: 1440, alt: 'An aerial view of the tower and landscaped gardens beside the lake' },
+      { src: '/gallery/lodha-azure/tower.jpg', width: 1656, height: 2090, alt: 'The tower rising beside the lake, with trees along the far bank' },
+      { src: '/gallery/lodha-azure/arrival.jpg', width: 2000, height: 960, alt: 'A drive-in arrival court with a cobbled circle, an arched colonnade and a glazed lobby' },
+      { src: '/gallery/lodha-azure/clubhouse.jpg', width: 2500, height: 1406, alt: 'The clubhouse, a columned white pavilion beside a swimming pool and palms at dusk' },
+      { src: '/gallery/lodha-azure/terrace.jpg', width: 1974, height: 1000, alt: 'A lake-view terrace with a swing seat, lounge chairs and a filigree balustrade at sunset' },
+    ],
+    // Placeholder: an approximate point by Hulimavu Lake, Akshayanagar, and indicative distances.
+    location: {
+      lat: 12.875,
+      lng: 77.61,
+      nearby: [
+        { kind: 'Metro', name: 'Hulimavu metro (Pink Line, upcoming)', time: 'About 10 min' },
+        { kind: 'Airport', name: 'Kempegowda International Airport', km: 55 },
+        { kind: 'School', name: 'Orchids The International School, Bannerghatta Road', km: 7 },
+        { kind: 'Hospital', name: 'Apollo Hospital, Bannerghatta Road', km: 6 },
+        { kind: 'Mall', name: 'Royal Meenakshi Mall, Bannerghatta Road', km: 8 },
+      ],
+    },
+    // Akshayanagar, off Bannerghatta Road: 7 km from the Outer Ring Road, to the south.
+    map: { km: 7, bearing: 188, label: 'left' },
+  },
   // Pre-launch: from the developer's WhatsApp message (November 2026), reworded here. No RERA number or surveyed
   // pin yet: add them when the partner gives them.
   {
@@ -421,6 +345,82 @@ export const residences: Residence[] = [
     },
     // Hope Farm Junction, Whitefield: about 7.5 km from the Outer Ring Road, to the east-south-east.
     map: { km: 7.5, bearing: 111, label: 'left' },
+  },
+  {
+    id: 'lodha-elanza',
+    name: 'Lodha Elanza',
+    area: 'Sarjapur Road',
+    line: ELANZA_INTRO,
+    status: 'available',
+    statusLabel: 'Available',
+    type: '3 & 3.5 BHK',
+    size: sqft('1,500–2,300'),
+    price: '₹2 Cr onwards*',
+    // Renders from the partner's kit (public/gallery/lodha-elanza).
+    caption: 'Artist’s impression.',
+    tag: 'Early-bird advantage available',
+    tags: ['Low-density living', '19 acres'],
+    description: ELANZA_INTRO,
+    enquire: true,
+    specs: [
+      { label: 'Type', value: '3 & 3.5 BHK' },
+      { label: 'Unit size', value: sqft('1,500–2,300') },
+      { label: 'Total area', value: '19 acres, 80% open space' },
+      { label: 'Towers', value: 'G+34 floors, low density' },
+      { label: 'Total units', value: '698' },
+      { label: 'Possession', value: 'By 2031' },
+      { label: 'Price', value: '₹2 Cr onwards*' },
+      { label: 'Karnataka RERA', value: 'PRM/KA/RERA/1251/308/PR/191225/008353', wide: true },
+    ],
+    configurations: [
+      { type: '3 BHK Smart', size: sqft('1,500'), price: '₹2 Cr' },
+      { type: '3 BHK Luxe', size: sqft('1,900'), price: '₹2.50 Cr' },
+      { type: '3.5 BHK', size: sqft('2,300'), price: '₹3.10 Cr' },
+    ],
+    photo: {
+      src: '/gallery/lodha-elanza/terrace.jpg',
+      alt: 'A terrace dining table beside a brass balustrade, facing the lake at sunset',
+    },
+    desktopPhoto: {
+      src: '/gallery/lodha-elanza/terrace-lounge.jpg',
+      alt: 'A covered terrace lounge with a chandelier, looking out over the lake',
+    },
+    secondPhoto: {
+      src: '/gallery/lodha-elanza/lake-pool-deck.jpg',
+      alt: 'A pool deck and cafe tables beside the lake at sunset, with a residential tower behind',
+    },
+    paymentPlan: PAYMENT_PLAN,
+    // Renders from the partner's kit, enlarged 2x and sharpened (public/gallery/lodha-elanza).
+    gallery: [
+      { src: '/gallery/lodha-elanza/gardens.jpg', width: 1688, height: 1028, alt: 'Landscaped gardens with a daybed under a mature tree at sunset' },
+      { src: '/gallery/lodha-elanza/aerial-lake.jpg', width: 1688, height: 1322, alt: 'An aerial view of the lake and wooded shoreline beside the site' },
+      { src: '/gallery/lodha-elanza/pool-dusk.jpg', width: 1988, height: 1320, alt: 'The resort-style pool deck at dusk, with a clubhouse draped in greenery and shaded daybeds' },
+      { src: '/gallery/lodha-elanza/lake-pool-deck.jpg', width: 1724, height: 996, alt: 'A pool deck and cafe tables beside the lake at sunset, with a residential tower behind' },
+      { src: '/gallery/lodha-elanza/restaurant.jpg', width: 2064, height: 1376, alt: 'A clubhouse restaurant with a curved bar, brass chandelier and glass walls onto the trees' },
+      { src: '/gallery/lodha-elanza/entrance.jpg', width: 2504, height: 1208, alt: 'The residential entrance lobby, glazed and lit, between planted beds' },
+      { src: '/gallery/lodha-elanza/tower-facade.jpg', width: 1844, height: 776, alt: 'The tower facade with curved balconies and a landscaped podium lounge below' },
+      { src: '/gallery/lodha-elanza/terrace-lounge.jpg', width: 1386, height: 1340, alt: 'A covered terrace lounge with a chandelier, looking out over the lake' },
+      { src: '/gallery/lodha-elanza/living-room.jpg', width: 1896, height: 1010, alt: 'A living and dining room opening to a balcony over the lake at sunset' },
+      { src: '/gallery/lodha-elanza/dining-room.jpg', width: 1124, height: 1370, alt: 'A dining room with a marble feature wall and tasselled pendant lights' },
+      { src: '/gallery/lodha-elanza/bedroom.jpg', width: 1982, height: 1338, alt: 'A bedroom with a slatted arched headboard and a balcony facing the lake' },
+      { src: '/gallery/lodha-elanza/terrace.jpg', width: 2468, height: 1232, alt: 'A terrace dining table beside a brass balustrade, facing the lake at sunset' },
+      { src: '/gallery/lodha-elanza/location-map.jpg', width: 2220, height: 1388, alt: 'An illustrated map of the area around Lodha Elanza, showing Outer Ring Road, Sarjapur Road, nearby schools, hospitals and SWIFT City' },
+    ],
+    // Placeholder: a point on Sarjapur Road and indicative distances. Replace with the project's
+    // surveyed pin and drive distances.
+    location: {
+      lat: 12.883,
+      lng: 77.795,
+      nearby: [
+        { kind: 'Metro', name: 'Kadugodi Tree Park metro', km: 16 },
+        { kind: 'Airport', name: 'Kempegowda International Airport', km: 48 },
+        { kind: 'School', name: 'Greenwood High International School', km: 6 },
+        { kind: 'Hospital', name: 'Columbia Asia Hospital, Sarjapur Road', km: 8 },
+        { kind: 'Work', name: 'Wipro campus, Sarjapur Road', km: 10 },
+      ],
+    },
+    // Varthur–Sarjapur Road, Dommasandra: 13 km from the Outer Ring Road, to the south-east.
+    map: { km: 13, bearing: 132, label: 'right' },
   },
 ];
 

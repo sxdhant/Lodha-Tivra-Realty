@@ -1,3 +1,4 @@
+import { CookieSettingsButton } from '@/components/CookieSettingsButton';
 import Image from 'next/image';
 import { BloomField } from '@/components/BloomField';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -98,7 +99,13 @@ export function SiteFooter() {
           © {new Date().getFullYear()} {site.name} ·{' '}
           <a className="footer__legal-link" href={site.parentSite.href}>
             {site.parentSite.label}
-          </a>
+          </a>{' '}
+          ·{' '}
+          <a className="footer__legal-link" href="/privacy">
+            Privacy
+          </a>{' '}
+          ·{' '}
+          <CookieSettingsButton />
         </p>
       </div>
     </footer>

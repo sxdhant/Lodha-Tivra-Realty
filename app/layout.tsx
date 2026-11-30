@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { GoogleTagManager } from '@next/third-parties/google';
 import { Jost, Newsreader } from 'next/font/google';
+import { CookieConsent } from '@/components/CookieConsent';
 import { ShaderBackground } from '@/components/shader-background';
 import { Splash } from '@/components/Splash';
 import { StructuredData } from '@/components/StructuredData';
@@ -61,13 +61,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Lets CSS hold the hero's closed state until the Hero component plays the opening. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      {/* Google Tag Manager: Analytics and ad tags are managed in the container, not in this code. */}
-      <GoogleTagManager gtmId="GTM-KLRLZ66S" />
       <body>
         <StructuredData />
         <ShaderBackground />
         <Splash />
         {children}
+        {/* Google Tag Manager, after consent. Analytics and ad tags are managed in the container. */}
+        <CookieConsent gtmId="GTM-KLRLZ66S" />
       </body>
     </html>
   );

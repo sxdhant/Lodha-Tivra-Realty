@@ -237,6 +237,13 @@ function ResidenceDetail({
           >
             Open in Google Maps<span className="visually-hidden"> (opens in a new tab)</span>
           </a>
+          {r.salesGallery && (
+            <p>
+              <a className="sheet__map-link" href={r.salesGallery} target="_blank" rel="noopener">
+                Visit the sales gallery<span className="visually-hidden"> (opens in Google Maps in a new tab)</span>
+              </a>
+            </p>
+          )}
           <h4 className="sheet__nearby-title">Nearby</h4>
           <ul className="nearby">
             {r.location.nearby.map((place) => (

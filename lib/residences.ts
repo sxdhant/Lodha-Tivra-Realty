@@ -51,6 +51,8 @@ export type Residence = {
   paymentPlan?: { title: string; intro: string; schedule: { year: string; share: string }[] };
   /** Shown in the sheet's gallery in place of secondPhoto, when there is more than one. */
   gallery?: (Photo & { width: number; height: number })[];
+  /** A link to the project's sales gallery, where it is not at the site itself. */
+  salesGallery?: string;
   /** Shown in the sheet's Location section: where the map is centred, and what is close by. */
   location: { lat: number; lng: number; /** A place name to show on the map until there is a surveyed pin. */ query?: string; nearby: { kind: string; name: string; km?: number; time?: string }[] };
   /** Distance in km from the Outer Ring Road, as the partner gave it, and the compass bearing from the reference point (13.0278 N, 77.6325 E). */
@@ -363,9 +365,6 @@ export const residences: Residence[] = [
     tag: 'Pre-launch · Coming soon',
     tags: ['8.3 acres'],
     description: WHITEFIELD_INTRO,
-    note: {
-      text: 'This is an advance preview of an upcoming project, not an offer for sale. Karnataka RERA registration details will be published here once available.',
-    },
     enquire: true,
     specs: [
       { label: 'Type', value: '3.5 & 4 Bed, with staff quarters' },
@@ -376,8 +375,8 @@ export const residences: Residence[] = [
       { label: 'Price', value: '₹4.59 Cr onwards*' },
     ],
     configurations: [
-      { type: '3.5 Bed', size: sqft('1,650–1,750'), price: '₹4.59 Cr onwards (CV)' },
-      { type: '4 Bed', size: sqft('2,050–2,150'), price: '₹5.76 Cr onwards (CV)' },
+      { type: '3.5 Bed', size: sqft('1,650–1,750'), price: '₹4.59 Cr onwards*' },
+      { type: '4 Bed', size: sqft('2,050–2,150'), price: '₹5.76 Cr onwards*' },
     ],
     configurationsNote: 'A few simplex and duplex residences are also planned; details on request.',
     highlights: [
@@ -406,6 +405,8 @@ export const residences: Residence[] = [
       { src: '/gallery/lodha-whitefield/cafe-lounge.jpg', width: 2480, height: 1416, alt: 'A double-height clubhouse cafe with tall windows onto the trees and brass ring lights' },
       { src: '/gallery/lodha-whitefield/living-room.jpg', width: 2312, height: 1652, alt: 'A living and dining room opening through a wide window to a balcony above the treetops' },
     ],
+    // Lodha Whitefield Gallery, Jal Building, Sattva Tech Park Zeta, Pattandur Agrahara (the partner's map link).
+    salesGallery: 'https://maps.app.goo.gl/xwuxaw2VebqgiPjq9',
     location: {
       lat: 12.984,
       lng: 77.752,
